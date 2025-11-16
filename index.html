@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Portfolio — Your Name</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#4f46e5;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1000px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #071027 100%);color:#e6eef6}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:36px auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav{display:flex;gap:12px}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-size:14px}
+    nav a:hover{background:var(--glass);color:var(--accent)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:center;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:20px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+    .intro h1{margin:0;font-size:28px;line-height:1.05}
+    .intro p{color:var(--muted);margin-top:10px}
+    .cta{display:flex;gap:10px;margin-top:16px}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;font-weight:600}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Profile card */
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px}
+    .avatar{width:120px;height:120px;border-radius:18px;background:linear-gradient(180deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;font-size:36px}
+    .tag{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* Projects */
+    .projects{margin-top:28px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .proj{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .proj h3{margin:0 0 8px 0}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+    .proj .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+    /* Contact */
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start}
+      .brand{margin-bottom:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MV</div>
+        <div>
+          <div style="font-weight:700">M VENKTESH</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend Developer · Designer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card intro">
+        <h1>Hi — I'm <span style="color:var(--accent)">Venkatesh</span></h1>
+        <p>I build clean, accessible web interfaces and delightful micro-interactions. I enjoy turning ideas into polished products.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See my work</a>
+          <a class="btn secondary" href="mailto:you@example.com">Get in touch</a>
+        </div>
+
+        <div id="about" style="margin-top:20px">
+          <h2 style="font-size:18px;margin:0 0 8px 0">About me</h2>
+          <p style="color:var(--muted);margin:0">I'm a developer who focuses on front-end web development. Comfortable with HTML, CSS, and JavaScript. I care about performance and accessibility.</p>
+        </div>
+      </div>
+
+      <aside class="card profile">
+        <div class="avatar">MV</div>
+        <div style="font-weight:700;margin-top:12px">VENKATESH</div>
+        <div class="tag">Location · Open to work</div>
+        <div style="margin-top:12px;width:100%">
+          <div style="display:flex;gap:8px;justify-content:center">
+            <a class="btn" href="#contact">Hire me</a>
+            <a class="btn secondary" href="#projects">Portfolio</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 style="margin:0 0 12px 0">Selected projects</h2>
+      <div class="grid">
+        <article class="proj">
+          <h3>Restuarent Automation System</h3>
+          <p>Restuarent dizitalized application.</p>
+          <div class="meta">
+            <span style="font-size:13px;color:var(--muted)">HTML • CSS • JS</span>
+            <a href="#" style="font-size:13px">Live →</a>
+          </div>
+        </article>
+
+        <article class="proj">
+          <h3>E-commerce</h3>
+          <p>Shopping digitalizer.</p>
+          <div class="meta">
+            <span style="font-size:13px;color:var(--muted)">React • API</span>
+            <a href="#" style="font-size:13px">Repo →</a>
+          </div>
+        </article>
+
+        <article class="proj">
+          <h3>Pack Your Bags</h3>
+          <p>Trip navigator between many palces.</p>
+          <div class="meta">
+            <span style="font-size:13px;color:var(--muted)">Design • Prototype</span>
+            <a href="#" style="font-size:13px">Case →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <div style="font-weight:700">Let's build something.</div>
+        <div style="color:var(--muted);font-size:14px">Email — <a href="mailto:mv@example.com">mv@example.com</a> · Phone — +91 90000 00000</div>
+      </div>
+      <div style="font-size:13px;color:var(--muted)">© <span id="year"></span> MV</div>
+    </footer>
+  </div>
+
+  <script>
+    // small nicety: set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
